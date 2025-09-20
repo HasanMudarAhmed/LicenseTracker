@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}License Tracker{% endblock %}</title>
+
+    <!-- Tailwind + Font Awesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind theme config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd', 300: '#7dd3fc',
+                400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                800: '#075985', 900: '#0c4a6e',
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Fonts + small extras -->
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      body { font-family: 'Inter', sans-serif; }
+      .form-input {
+        width: 100%; padding: 0.75rem 1rem; border: 1px solid #d1d5db;
+        border-radius: 0.5rem; font-size: 1rem; line-height: 1.5;
+        transition: all 0.2s ease; background-color: white;
+      }
+      .form-input:focus {
+        outline: none; border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+      }
+      .form-input:hover { border-color: #9ca3af; }
+      .animate-fade-in { animation: fadeIn .5s ease-out; }
+      @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- Header -->
+    {% block header %}
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <div class="flex-shrink-0 flex items-center">
+              <i class="fas fa-file-certificate text-brand-600 text-2xl"></i>
+              <span class="ml-2 text-xl font-semibold text-slate-800">LicenseTracker</span>
+            </div>
+            <nav class="hidden md:ml-8 md:flex space-x-4">
+              <!-- <a href="/" class="text-slate-600 hover:text-brand-600 px-3 py-2 text-sm font-medium transition-colors">
+                <i class="fas fa-home mr-1"></i> Home
+              </a> -->
+              <a href="/licenses/new/" class="bg-brand-50 text-brand-700 rounded-md px-3 py-2 text-sm font-medium">
+                <i class="fas fa-plus-circle mr-1"></i> Add License
+              </a>
+              <a href="/licenses/" class="text-slate-600 hover:text-brand-600 px-3 py-2 text-sm font-medium transition-colors">
+                <i class="fas fa-list mr-1"></i> All Licenses
+              </a>
+            </nav>
+          </div>
+          <div class="flex items-center">
+            <button class="bg-slate-100 p-2 rounded-full text-slate-600 hover:text-brand-600 transition-colors">
+              <i class="fas fa-user-circle text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    {% endblock %}
+
+    <!-- Page content -->
+<main class="{% block main_classes %}max-w-7xl w-full mx-auto px-6 lg:px-12 py-8 animate-fade-in{% endblock %}">
+  {% block content %}{% endblock %}
+</main>
+  </body>
+</html>

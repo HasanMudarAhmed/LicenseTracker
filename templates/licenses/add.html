@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Add License · License Tracker{% endblock %}
+
+{% block content %}
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden ring-1 ring-slate-200/50">
+    <!-- Form header -->
+    <div class="bg-gradient-to-r from-brand-600 to-brand-700 px-6 py-5 text-white">
+      <div class="flex items-center">
+        <div class="bg-white/20 p-2 rounded-lg">
+          <i class="fas fa-file-invoice text-xl"></i>
+        </div>
+        <div class="ml-4">
+          <h2 class="text-xl font-bold">Add New License</h2>
+          <p class="text-brand-100 text-sm mt-1">Create a new software license record</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form content -->
+    <div class="px-6 py-6 md:px-8 md:py-8">
+      <form method="post" class="space-y-6">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="p-4 rounded-lg bg-red-50 text-red-700 text-sm border border-red-200 flex items-start">
+            <i class="fas fa-exclamation-circle mt-0.5 mr-3 text-red-500"></i>
+            <div>{{ form.non_field_errors }}</div>
+          </div>
+        {% endif %}
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+            <i class="fas fa-tag text-slate-400 mr-2 text-xs"></i>
+            License Name
+          </label>
+          <input type="text" 
+                 name="{{ form.name.name }}" 
+                 id="{{ form.name.id_for_label }}"
+                 class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                 placeholder="Enter license name"
+                 value="{{ form.name.value|default:'' }}">
+          <p class="mt-2 text-xs text-slate-500 flex items-center">
+            <i class="fas fa-info-circle mr-1"></i>
+            e.g., "Microsoft 365 E3", "Adobe Photoshop"
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+              <i class="fas fa-calendar-day text-slate-400 mr-2 text-xs"></i>
+              Start Date
+            </label>
+            <input type="date" 
+                   name="{{ form.start_date.name }}" 
+                   id="{{ form.start_date.id_for_label }}"
+                   class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                   value="{{ form.start_date.value|default:'' }}">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+              <i class="fas fa-calendar-day text-slate-400 mr-2 text-xs"></i>
+              End Date
+            </label>
+            <input type="date" 
+                   name="{{ form.end_date.name }}" 
+                   id="{{ form.end_date.id_for_label }}"
+                   class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+                   value="{{ form.end_date.value|default:'' }}">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+            <i class="fas fa-file-lines text-slate-400 mr-2 text-xs"></i>
+            License Details
+          </label>
+          <textarea 
+            name="{{ form.details.name }}" 
+            id="{{ form.details.id_for_label }}"
+            rows="4"
+            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+            placeholder="Enter license details, terms, and important information"
+          >{{ form.details.value|default:'' }}</textarea>
+        </div>
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div>
+    <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+      <i class="fas fa-chair text-slate-400 mr-2 text-xs"></i>
+     Total Licenses 
+    </label>
+    <input type="number"
+           name="{{ form.seats_total.name }}"
+           id="{{ form.seats_total.id_for_label }}"
+           class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+           placeholder="Enter number of seats"
+           value="{{ form.seats_total.value|default:'' }}">
+    {% if form.seats_total.errors %}
+      <p class="mt-1 text-xs text-red-600">{{ form.seats_total.errors.0 }}</p>
+    {% endif %}
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+      <i class="fas fa-user-check text-slate-400 mr-2 text-xs"></i>
+      Licenses Used
+    </label>
+    <input type="number"
+           min="0"
+           name="{{ form.seats_used.name }}"
+           id="{{ form.seats_used.id_for_label }}"
+           class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
+           placeholder="Enter number of used seats (optional)"
+           value="{{ form.seats_used.value|default:'' }}">
+    {% if form.seats_used.errors %}
+      <p class="mt-1 text-xs text-red-600">{{ form.seats_used.errors.0 }}</p>
+    {% endif %}
+  </div>
+</div>
+
+
+
+
+        <div class="pt-6 flex flex-col-reverse sm:flex-row gap-3 border-t border-slate-100">
+          <!-- <a href="/licenses/"
+             class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3
+                    text-slate-700 hover:bg-slate-50 transition-colors text-sm font-medium">
+            <i class="fas fa-times mr-2"></i> Cancel
+          </a> -->
+          <button type="submit"
+                  class="inline-flex items-center justify-center rounded-xl bg-brand-600 hover:bg-brand-700
+                         px-5 py-3 text-white font-medium shadow-sm focus:outline-none
+                         focus:ring-4 focus:ring-brand-600/30 transition-colors text-sm">
+            <i class="fas fa-save mr-2"></i> Save License
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <style>
+    /* Enhanced input styling */
+    input, textarea {
+      border: 1px solid #d1d5db;
+      transition: all 0.2s ease;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    
+    input:hover, textarea:hover {
+      border-color: #9ca3af;
+    }
+  </style>
+{% endblock %}
